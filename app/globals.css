@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #F9F5F0;
+  --foreground: #0A0A0A;
+}
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+/* Container Alignment */
+.container-col-12,
+.container-col-11,
+.container-col-10,
+.container-col-09,
+.container-col-08,
+.container-col-07,
+.container-col-06 {
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* CSS Marquee */
+@keyframes translateX {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+[data-css-marquee-list] {
+  animation: translateX 30s linear;
+  animation-iteration-count: infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Marquee animation */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Rotating badge */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* Ensure Webflow links don't have default underling */
+a {
+  text-decoration: none;
+}
+
+/* Visibility Utilities */
+.hide {
+  display: none !important;
+}
+
+@media screen and (min-width: 992px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .hide-tablet-mobile {
+    display: none !important;
+  }
+
+  .show-tablet {
+    display: block !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .hide-mobile-landscape {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Base Styles */
+body {
+  overflow-x: hidden;
+}
+
+.padding-global {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.section-padding-128px {
+  padding-top: 128px;
+  padding-bottom: 128px;
+}
