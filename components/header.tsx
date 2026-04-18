@@ -13,7 +13,7 @@ export function Header() {
       left: 0,
       right: 0,
       zIndex: 1000,
-      padding: '2rem'
+      padding: '0 2vw'
     }}>
       <div className="navbar" style={{
         display: 'flex',

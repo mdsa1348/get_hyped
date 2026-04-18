@@ -143,8 +143,8 @@ export function Hero() {
 
 
   return (
-    <header id="section_hero" className="section_hero mwg_effect025" style={{ background: '#FAF4EC', padding: '160px 0 100px', overflow: 'hidden', position: 'relative' }}>
-      <div className="section_hero_container">
+    <header id="section_hero" className="section_hero mwg_effect025" style={{ background: '#FAF4EC', padding: '160px 0', overflow: 'hidden', position: 'relative' }}>
+      <div className="padding-global">
         <div className="container-col-12" style={{ maxWidth: '100%', padding: '0', margin: '0' }}>
           <div className="hero_content" style={{ marginBottom: '60px', textAlign: 'left' }}>
             <h1 className="heading-xxl" style={{
@@ -172,7 +172,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero_cards-wrapper" style={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
+          <div className="hero_cards-wrapper" style={{ width: '100%', padding: '0', display: 'flex', justifyContent: 'center' }}>
             <div
               ref={containerRef}
               onMouseLeave={handleMouseLeave}
