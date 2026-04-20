@@ -120,6 +120,7 @@ export function Header() {
         <div
           onClick={() => setIsOpen(!isOpen)}
           className="navbar_menu-trigger show-tablet"
+          suppressHydrationWarning
           style={{ cursor: 'pointer', zIndex: 1001 }}
         >
           <div suppressHydrationWarning style={{ height: '40px', width: '40px', background: '#fff', borderRadius: '50%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '4px', boxShadow: '0 4px 15px rgba(0,0,0,0.1)' }}>

@@ -93,8 +93,8 @@ export function ExpertiseSection() {
             const nextSlide = slides[index + 1]
             gsap.to(content, {
               scale: 0.85,
-              yPercent: 15,
-              opacity: 0.4,
+              yPercent: 0,
+              opacity: 0,
               ease: "power2.out",
               scrollTrigger: {
                 trigger: nextSlide,
@@ -146,11 +146,11 @@ export function ExpertiseSection() {
                   suppressHydrationWarning
                   style={{ transformStyle: 'preserve-3d', transition: 'filter 0.3s ease' }}
                 >
-                  <div className="expertise-content_label">Expertise</div>
+                  <div className="expertise-content_label" suppressHydrationWarning>Expertise</div>
                   <div className="expertise-content_top" suppressHydrationWarning>
                     <h2 className="expertise-content_heading">{item.title}</h2>
                   </div>
-                  <div className="expertise-content_number">{item.number}</div>
+                  <div className="expertise-content_number" suppressHydrationWarning>{item.number}</div>
                   <div className="expertise-content_img" suppressHydrationWarning>
                     <div className="medium-image" suppressHydrationWarning>
                       <video

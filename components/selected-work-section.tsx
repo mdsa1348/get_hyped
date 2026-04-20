@@ -61,14 +61,14 @@ export function SelectedWorkSection() {
                     past bij jouw doelgroep. Met creatieve content die
                     werkt en het verschil maakt.
                   </p>
-                  <div className="button-wrap">
+                  <div className="button-wrap" suppressHydrationWarning>
                     <Link
                       href="/work"
                       className="button-default w-inline-block"
                       style={{ background: '#ECE0D1', border: '1px solid #141414', color: '#141414', padding: '0.4rem 0.4rem 0.4rem 1.75rem', borderRadius: '100px', display: 'inline-flex', alignItems: 'center', width: 'fit-content', textDecoration: 'none', transition: 'all 0.3s' }}
                     >
                       <span style={{ fontWeight: 700, fontSize: '1rem', marginRight: '1rem' }}>Bekijk al ons werk</span>
-                      <div style={{ background: '#141414', color: '#fff', borderRadius: '50%', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div suppressHydrationWarning style={{ background: '#141414', color: '#fff', borderRadius: '50%', width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <svg viewBox="0 0 22 21" fill="none" style={{ width: '14px' }}>
                           <path d="M11.2832 20.9176L9.14509 18.8002L15.5491 12.3962L-0.00939941 12.3962L-0.00939941 9.30322L15.5491 9.30322L9.14509 2.9096L11.2832 0.78186L21.3511 10.8497L11.2832 20.9176Z" fill="currentColor"></path>
                         </svg>
@@ -149,7 +149,7 @@ export function SelectedWorkSection() {
                               flexDirection: 'column',
                               justifyContent: 'center'
                             }}>
-                              <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                              <div suppressHydrationWarning style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                 <h3 className="project-title" style={{
                                   color: '#fff',
                                   fontSize: '1.45rem',
@@ -161,7 +161,7 @@ export function SelectedWorkSection() {
                                 }}>
                                   {project.title}
                                 </h3>
-                                <div className="sw-arrow-circle" style={{
+                                <div className="sw-arrow-circle" suppressHydrationWarning style={{
                                   background: '#fff',
                                   borderRadius: '50%',
                                   width: '2.5rem',
@@ -178,7 +178,7 @@ export function SelectedWorkSection() {
                                   </svg>
                                 </div>
                               </div>
-                              <div className="project-client-tag" style={{
+                              <div className="project-client-tag" suppressHydrationWarning style={{
                                 background: 'rgba(255,255,255,0.2)',
                                 color: '#fff',
                                 padding: '0.45rem 1rem',
