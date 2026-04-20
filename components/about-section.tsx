@@ -4,11 +4,12 @@ import Link from "next/link"
 
 export function AboutSection() {
   return (
-    <section id="about" className="section_intro section-padding-96px">
-      <div className="padding-global">
+    <section id="about" suppressHydrationWarning className="section_intro section-padding-96px">
+      <div className="padding-global" suppressHydrationWarning>
         <div
           id="w-node-faa2305a-1600-624b-3553-a5629475cb11-23544b6d"
           className="margin-bottom margin-96px"
+          suppressHydrationWarning
         >
           <h2 className="heading-m" style={{ maxWidth: '70vw', fontSize: 'clamp(3rem, 5vw, 4rem)', marginLeft: '8vw', fontWeight: 600, lineHeight: 0.95, letterSpacing: '-0.03em' }}>
             Wij maken content die opvalt. Die blijft hangen. Die jouw
@@ -16,16 +17,15 @@ export function AboutSection() {
             krachtig en energiek.
           </h2>
         </div>
-        <div className="container-col-12">
-          <div className="about_row-layout" style={{
-
+        <div className="container-col-12" suppressHydrationWarning>
+          <div className="about_row-layout" suppressHydrationWarning style={{
             display: 'grid',
             gridTemplateColumns: '260px 1fr 100px',
             gap: '6vw',
             alignItems: 'center'
           }}>
             {/* Left: Portrait Image */}
-            <div className="about_img-container" style={{ width: '260px', borderRadius: '1.5rem', overflow: 'hidden', aspectRatio: '3/4' }}>
+            <div className="about_img-container" suppressHydrationWarning style={{ width: '260px', borderRadius: '1.5rem', overflow: 'hidden', aspectRatio: '3/4' }}>
               <img
                 alt="Anniek Bril"
                 loading="lazy"
@@ -35,7 +35,7 @@ export function AboutSection() {
             </div>
 
             {/* Middle: Brand Narrative & CTA */}
-            <div className="about_narrative" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '0 4vw', }}>
+            <div className="about_narrative" suppressHydrationWarning style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', margin: '0 4vw', }}>
               <p style={{
                 fontSize: 'clamp(1.5rem, 2.8vw, 2.5rem)',
                 fontWeight: 700,
@@ -72,7 +72,7 @@ export function AboutSection() {
                 }}
               >
                 <span>Leer ons kennen</span>
-                <div style={{
+                <div suppressHydrationWarning style={{
                   background: '#141414',
                   borderRadius: '50%',
                   width: '40px',
@@ -89,7 +89,7 @@ export function AboutSection() {
             </div>
 
             {/* Right: Scroll Trigger */}
-            <div className="about_anchor" style={{ display: 'flex', justifyContent: 'flex-start', marginLeft: '-4vw' }}>
+            <div className="about_anchor" suppressHydrationWarning style={{ display: 'flex', justifyContent: 'flex-start', marginLeft: '-4vw' }}>
               <Link href="#expertises" style={{
                 width: '64px',
                 height: '64px',

@@ -143,10 +143,10 @@ export function Hero() {
 
 
   return (
-    <header id="section_hero" className="section_hero mwg_effect025" style={{ background: '#FAF4EC', padding: '160px 0', overflow: 'hidden', position: 'relative' }}>
-      <div className="padding-global">
-        <div className="container-col-12" style={{ maxWidth: '100%', padding: '0', margin: '0' }}>
-          <div className="hero_content" style={{ marginBottom: '60px', textAlign: 'left' }}>
+    <header id="section_hero" suppressHydrationWarning className="section_hero mwg_effect025" style={{ background: '#FAF4EC', padding: '160px 0', overflow: 'hidden', position: 'relative' }}>
+      <div className="padding-global" suppressHydrationWarning>
+        <div className="container-col-12" suppressHydrationWarning style={{ maxWidth: '100%', padding: '0', margin: '0' }}>
+          <div className="hero_content" suppressHydrationWarning style={{ marginBottom: '60px', textAlign: 'left' }}>
             <h1 className="heading-xxl" style={{
               fontSize: 'clamp(5rem,8vw, 8rem)',
               fontWeight: 600,
@@ -158,7 +158,7 @@ export function Hero() {
             }}>
               Get Hyped. Get<br />Noticed. Get Results.
             </h1>
-            <div className="max-width-60ch">
+            <div className="max-width-60ch" suppressHydrationWarning>
               <p className="paragraph-l" style={{
                 fontSize: '1.75rem',
                 fontWeight: 500,
@@ -172,11 +172,12 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero_cards-wrapper" style={{ width: '100%', padding: '0', display: 'flex', justifyContent: 'center' }}>
+          <div className="hero_cards-wrapper" suppressHydrationWarning style={{ width: '100%', padding: '0', display: 'flex', justifyContent: 'center' }}>
             <div
               ref={containerRef}
               onMouseLeave={handleMouseLeave}
               className="hero_cards-container"
+              suppressHydrationWarning
               style={{
                 display: 'flex',
                 justifyContent: 'center',
@@ -192,6 +193,7 @@ export function Hero() {
                   ref={(el) => { cardsRef.current[index] = el }}
                   onMouseEnter={() => handleMouseEnter(index)}
                   className="results-card"
+                  suppressHydrationWarning
                   style={{
                     flexShrink: 0,
                     width: '450px',
@@ -213,12 +215,12 @@ export function Hero() {
                   }}
                 >
                   {card.type === 'data' ? (
-                    <div className="results-card_content" style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                      <div className="results-card_title" style={{ fontSize: '7.5rem', fontWeight: 800, lineHeight: 1 }}>
+                    <div className="results-card_content" suppressHydrationWarning style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                      <div className="results-card_title" suppressHydrationWarning style={{ fontSize: '7.5rem', fontWeight: 800, lineHeight: 1 }}>
                         {card.title}
                       </div>
-                      <div className="results-card_body">
-                        <div style={{ height: '1.5px', background: 'currentColor', opacity: 1, margin: '0 0 1rem', width: '100%' }}></div>
+                      <div className="results-card_body" suppressHydrationWarning>
+                        <div suppressHydrationWarning style={{ height: '1.5px', background: 'currentColor', opacity: 1, margin: '0 0 1rem', width: '100%' }}></div>
                         <h2 className="results-card_subtitle" style={{ fontSize: '1.85rem', fontWeight: 700, margin: '0 0 0.5rem' }}>
                           {card.subtitle}
                         </h2>
@@ -236,7 +238,7 @@ export function Hero() {
                         style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                       {index === 3 && (
-                        <div style={{
+                        <div suppressHydrationWarning style={{
                           position: 'absolute',
                           top: '65%',
                           left: '10%',

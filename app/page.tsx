@@ -9,9 +9,9 @@ import { Footer } from "@/components/footer"
 
 export default function Home() {
   return (
-    <div className="page-wrapper">
+    <div className="page-wrapper" suppressHydrationWarning>
       <Header />
-      <main className="main-wrapper">
+      <main className="main-wrapper" suppressHydrationWarning>
         <Hero />
         <AboutSection />
         <ExpertiseSection />

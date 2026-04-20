@@ -13,7 +13,7 @@ const selectedProjects = [
     theme: "#FF5301",
     labelBg: "rgba(255,255,255,0.4)",
     rotation: "-3deg",
-    clip: "polygon(0 35%, 100% 15%, 100% 100%, 0% 100%)",
+    slope: "up", // Right side higher
     initialY: "12rem"
   },
   {
@@ -25,7 +25,7 @@ const selectedProjects = [
     theme: "#0081FF",
     labelBg: "rgba(255,255,255,0.4)",
     rotation: "2deg",
-    clip: "polygon(0 35%, 100% 15%, 100% 100%, 0% 100%)",
+    slope: "up", // Right side higher
     initialY: "0rem"
   },
   {
@@ -37,7 +37,7 @@ const selectedProjects = [
     theme: "#32C889",
     labelBg: "rgba(255,255,255,0.4)",
     rotation: "-2deg",
-    clip: "polygon(0 35%, 100% 15%, 100% 100%, 0% 100%)",
+    slope: "up", // Matching Turn 29
     initialY: "-12rem"
   }
 ]
@@ -46,13 +46,13 @@ export function SelectedWorkSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
   return (
-    <section id="work" ref={sectionRef} className="section_selected-work section-padding-128px" style={{ position: 'relative', overflow: 'hidden' }}>
-      <div className="padding-global">
-        <div className="container-col-12">
-          <div className="sw_wrapper">
-            <div className="container-col-10">
-              <div className="max-width-col-06" style={{ marginBottom: '6rem' }}>
-                <div className="content-wrap" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+    <section id="work" ref={sectionRef} suppressHydrationWarning className="section_selected-work section-padding-128px" style={{ position: 'relative', overflow: 'hidden' }}>
+      <div className="padding-global" suppressHydrationWarning>
+        <div className="container-col-12" suppressHydrationWarning>
+          <div className="sw_wrapper" suppressHydrationWarning>
+            <div className="container-col-10" suppressHydrationWarning>
+              <div className="max-width-col-06" suppressHydrationWarning style={{ marginBottom: '6rem' }}>
+                <div className="content-wrap" suppressHydrationWarning style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
                   <h2 className="heading-xl" style={{ fontSize: 'clamp(4rem, 8vw, 7rem)', fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.04em', margin: 0 }}>
                     Content <br />dat scoort.
                   </h2>
@@ -78,17 +78,16 @@ export function SelectedWorkSection() {
                 </div>
               </div>
             </div>
-            <div className="container-col-12">
-              <div className="sw-collection">
-                <div className="sw-list" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '3rem', padding: '2rem 0', margin: '0 5vw' }}>
+            <div className="container-col-12" suppressHydrationWarning>
+              <div className="sw-collection" suppressHydrationWarning>
+                <div className="sw-list" suppressHydrationWarning style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '3rem', padding: '2rem 0', margin: '0 5vw' }}>
                   {selectedProjects.map((project, index) => (
                     <div
                       key={index}
                       className="sw-item"
+                      suppressHydrationWarning
                       style={{
-
                         marginTop: '-10.25rem',
-
                         transform: `translateY(${project.initialY}) rotate(${project.rotation})`,
                       }}
                     >
@@ -97,7 +96,7 @@ export function SelectedWorkSection() {
                         className="sw-card w-inline-block"
                         style={{ textDecoration: 'none', position: 'relative', display: 'block' }}
                       >
-                        <div className="sw-card_video" style={{
+                        <div className="sw-card_video" suppressHydrationWarning style={{
                           borderRadius: '2.5rem',
                           overflow: 'hidden',
                           border: `8px solid ${project.theme}`,
@@ -117,67 +116,80 @@ export function SelectedWorkSection() {
                             style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'cover' }}
                           ></video>
 
-                          <div className="sw-card_shape" style={{
+                          <div className="sw-project-pod" suppressHydrationWarning style={{
                             position: 'absolute',
-                            marginTop: '25.25rem',
-                            marginBottom: '-8vh',
-                            borderBottomLeftRadius: '1.75rem',
-
-                            bottom: '1.25rem',
-                            left: '1.25rem',
-                            right: '1.25rem',
-                            background: project.theme,
-                            padding: '0 1.75rem 1.75rem',
-                            borderRadius: '1.75rem',
-                            zIndex: 2,
-                            minHeight: '160px',
+                            bottom: '1rem',
+                            left: '1rem',
+                            right: '1rem',
+                            zIndex: 10,
+                            minHeight: '180px',
                             display: 'flex',
                             flexDirection: 'column',
-                            justifyContent: 'flex-end',
-                            // Slanted top edge while keeping the rest rectangular
-                            clipPath: project.clip // We will adjust the clip data to match the pod look
+                            filter: 'drop-shadow(0 15px 40px rgba(0,0,0,0.18))'
                           }}>
-                            <div style={{ position: 'relative', marginTop: '10vh', width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                              <h3 className="project-title" style={{
-                                color: '#fff',
-                                fontSize: '1.4rem',
-                                margin: 0,
-                                fontWeight: 700,
-                                lineHeight: 1.1,
-                                letterSpacing: '-0.02em',
-                                maxWidth: '80%'
-                              }}>
-                                {project.title}
-                              </h3>
-                              <div className="sw-arrow-circle" style={{
-                                background: '#fff',
-                                borderRadius: '50%',
-                                width: '2.25rem',
-                                height: '2.25rem',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: '#141414',
-                                flexShrink: 0,
-                                marginTop: '-1.5rem'
-                              }}>
-                                <svg viewBox="0 0 24 24" fill="none" style={{ width: '14px' }}>
-                                  <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                              </div>
-                            </div>
-                            <div className="project-client-tag" style={{
-                              background: 'rgba(255,255,255,0.25)',
-                              color: '#fff',
-                              padding: '0.4rem 0.8rem',
-                              borderRadius: '0.5rem',
-                              width: 'fit-content',
-                              marginTop: '1.25rem',
-                              fontSize: '0.75rem',
-                              fontWeight: 700,
-                              backdropFilter: 'blur(4px)'
+                            {/* High-Precision Vector Slant Path */}
+                            <svg
+                              viewBox="0 0 400 200"
+                              preserveAspectRatio="none"
+                              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', zIndex: -1 }}
+                            >
+                              <path
+                                d="M0,40 Q0,20 20,21 L380,0 Q400,-1 400,20 L400,180 Q400,200 380,200 L20,200 Q0,200 0,180 Z"
+                                fill={project.theme}
+                              />
+                            </svg>
+
+                            <div className="sw-pod_content" suppressHydrationWarning style={{
+                              position: 'relative',
+                              padding: '2rem 0.5rem 0.1rem',
+                              paddingTop: '2rem',
+                              zIndex: 5,
+                              flex: 1,
+                              display: 'flex',
+                              flexDirection: 'column',
+                              justifyContent: 'center'
                             }}>
-                              {project.client}
+                              <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                <h3 className="project-title" style={{
+                                  color: '#fff',
+                                  fontSize: '1.45rem',
+                                  margin: 0,
+                                  fontWeight: 700,
+                                  lineHeight: 1.1,
+                                  letterSpacing: '-0.02em',
+                                  maxWidth: '80%'
+                                }}>
+                                  {project.title}
+                                </h3>
+                                <div className="sw-arrow-circle" style={{
+                                  background: '#fff',
+                                  borderRadius: '50%',
+                                  width: '2.5rem',
+                                  height: '2.5rem',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  color: '#141414',
+                                  flexShrink: 0,
+                                  marginTop: '-1.5rem'
+                                }}>
+                                  <svg viewBox="0 0 24 24" fill="none" style={{ width: '14px' }}>
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                                  </svg>
+                                </div>
+                              </div>
+                              <div className="project-client-tag" style={{
+                                background: 'rgba(255,255,255,0.2)',
+                                color: '#fff',
+                                padding: '0.45rem 1rem',
+                                borderRadius: '0.6rem',
+                                width: 'fit-content',
+                                marginTop: '1.5rem',
+                                fontSize: '0.85rem',
+                                fontWeight: 700
+                              }}>
+                                {project.client}
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -191,6 +203,11 @@ export function SelectedWorkSection() {
         </div>
       </div>
       <style>{`
+        .section_selected-work {
+          position: relative;
+          z-index: 20;
+          background: #FAF4EC;
+        }
         .sw-item {
           transition: transform 0.4s ease;
         }

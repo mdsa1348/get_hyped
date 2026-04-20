@@ -3,6 +3,13 @@
 import { useEffect, useRef } from "react"
 import Link from "next/link"
 
+declare global {
+  interface Window {
+    gsap: any;
+    ScrollTrigger: any;
+  }
+}
+
 const expertises = [
   {
     title: "Social strategy",
@@ -50,64 +57,106 @@ export function ExpertiseSection() {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    if (typeof window === "undefined" || !window.gsap || !window.ScrollTrigger) return
+    let ctx: any;
 
-    const { gsap, ScrollTrigger } = window
-    
-    const ctx = gsap.context(() => {
-      const slides = sectionRef.current?.querySelectorAll(".expertise-slide")
-      if (!slides) return
+    const initAnimations = () => {
+      if (typeof window === "undefined" || !window.gsap || !window.ScrollTrigger) return false;
 
-      slides.forEach((slide, index) => {
-        const isLatest = index === slides.length - 1
-        const content = slide.querySelector(".expertise-content") as HTMLElement
+      const { gsap, ScrollTrigger } = window
+      gsap.registerPlugin(ScrollTrigger)
 
-        if (!content) return
+      ctx = gsap.context(() => {
+        const slides = sectionRef.current?.querySelectorAll(".expertise-slide")
+        if (!slides) return
 
-        ScrollTrigger.create({
-          trigger: slide,
-          start: "top top",
-          end: isLatest ? "bottom bottom" : "+=600",
-          pin: true,
-          pinSpacing: false,
-          scrub: true,
-          animation: gsap.fromTo(content, 
-            { scale: 1, rotationX: 0, opacity: 1 },
-            { 
-              scale: 0.8, 
-              rotationX: -10, 
-              opacity: 0.5,
-              ease: "none"
-            }
-          )
+        slides.forEach((slide, index) => {
+          const isLatest = index === slides.length - 1
+          const content = slide.querySelector(".expertise-content") as HTMLElement
+
+          if (!content) return
+
+          // Pin each slide at the top
+          // Each slide stays pinned until the ENTIRE EXPERTISE SECTION bottom hits the viewport bottom
+          ScrollTrigger.create({
+            trigger: slide,
+            start: "top top",
+            endTrigger: sectionRef.current,
+            end: "bottom bottom",
+            pin: true,
+            pinSpacing: false,
+            pinType: "fixed",
+            // Removed anticipatePin: 1 as it can cause flickering/flipping on some browsers
+          })
+
+          // Animation for the card as the NEXT card scrolls over it
+          if (!isLatest) {
+            const nextSlide = slides[index + 1]
+            gsap.to(content, {
+              scale: 0.85,
+              yPercent: 15,
+              opacity: 0.4,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: nextSlide,
+                start: "top bottom",
+                end: "top top",
+                scrub: true,
+                invalidateOnRefresh: true
+              }
+            })
+          }
         })
-      })
-    }, sectionRef)
+      }, sectionRef)
 
-    return () => ctx.revert()
+      return true
+    }
+
+    // Polling mechanism to wait for GSAP
+    let interval: NodeJS.Timeout;
+    if (!initAnimations()) {
+      interval = setInterval(() => {
+        if (initAnimations()) clearInterval(interval)
+      }, 100)
+    }
+
+    return () => {
+      if (interval) clearInterval(interval)
+      if (ctx) ctx.revert()
+    }
   }, [])
 
   return (
-    <section ref={sectionRef} id="expertises" className="section_expertises mwg_effect031">
-      <div className="padding-global">
-        <div className="container-col-12">
-          {expertises.map((item, index) => (
-            <div key={index} className="expertise-slide" style={{ zIndex: 10 - index }}>
-              <div className="expertise-wrap">
-                <div className={`expertise-content theme-${item.theme.split('-')[1]}`}>
+    <section 
+      ref={sectionRef} 
+      id="expertises" 
+      suppressHydrationWarning 
+      className="section_expertises mwg_effect031" 
+      style={{ 
+        position: 'relative',
+        paddingBottom: '120vh' // Extra scroll space so the last card stays pinned for a while
+      }}
+    >
+      {expertises.map((item, index) => (
+        <div key={index} className="expertise-slide" suppressHydrationWarning style={{ zIndex: index + 10, position: 'relative' }}>
+          <div className="padding-global" suppressHydrationWarning style={{ width: '100%' }}>
+            <div className="container-col-12" suppressHydrationWarning style={{ position: 'relative' }}>
+              <div className="expertise-wrap" suppressHydrationWarning>
+                <div 
+                  className={`expertise-content theme-${item.theme.split('-')[1]}`} 
+                  suppressHydrationWarning
+                  style={{ transformStyle: 'preserve-3d', transition: 'filter 0.3s ease' }}
+                >
                   <div className="expertise-content_label">Expertise</div>
-                  <div className="expertise-content_top">
+                  <div className="expertise-content_top" suppressHydrationWarning>
                     <h2 className="expertise-content_heading">{item.title}</h2>
                   </div>
                   <div className="expertise-content_number">{item.number}</div>
-                  <div className="expertise-content_img">
-                    <div className="medium-image">
+                  <div className="expertise-content_img" suppressHydrationWarning>
+                    <div className="medium-image" suppressHydrationWarning>
                       <video
                         muted
                         loop
-                        webkit-playsinline=""
                         playsInline
-                        referrerPolicy="no-referrer"
                         crossOrigin="anonymous"
                         src={item.video}
                         autoPlay
@@ -115,15 +164,15 @@ export function ExpertiseSection() {
                       ></video>
                     </div>
                   </div>
-                  <div className="expertise-content_bottom">
+                  <div className="expertise-content_bottom" suppressHydrationWarning>
                     <h3 className="heading-xs">{item.subtitle}</h3>
                     <p className="paragraph-m">{item.description}</p>
-                    <div className="button-wrap">
+                    <div className="button-wrap" suppressHydrationWarning>
                       <Link href={item.href} className="button-default w-inline-block">
-                        <div className="button-default__inner">
+                        <div className="button-default__inner" suppressHydrationWarning>
                           <span className="button-default__background"></span>
                           <span className="button-default__text">{item.linkText}</span>
-                          <div className="button-default__icon is-default">
+                          <div className="button-default__icon is-default" suppressHydrationWarning>
                             <svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="0 0 22 21" fill="none" className="icon-14px">
                               <path d="M11.2832 20.9176L9.14509 18.8002L15.5491 12.3962L-0.00939941 12.3962L-0.00939941 9.30322L15.5491 9.30322L9.14509 2.9096L11.2832 0.78186L21.3511 10.8497L11.2832 20.9176Z" fill="currentColor"></path>
                             </svg>
@@ -135,35 +184,48 @@ export function ExpertiseSection() {
                 </div>
               </div>
             </div>
-          ))}
+          </div>
         </div>
-      </div>
+      ))}
       <style>{`
         .section_expertises {
-          /* Padding is handled by .section-padding-96px */
+          background: #FAF4EC;
+          position: relative;
+          z-index: 10;
+          overflow: hidden;
         }
         .expertise-slide {
           position: relative;
-          height: 100vh;
+          height: 160vh;
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           justify-content: center;
+          padding-top: 5vh;
+          will-change: transform;
         }
         .expertise-wrap {
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
           width: 100%;
-          max-width: 1120px;
+          height: auto;
+          perspective: 1200px;
         }
         .expertise-content {
-          width: 100%;
+          width: 94vw;
+          margin: 0 auto;
           min-height: 80vh;
-          border-radius: 2.5rem;
-          padding: 5rem;
+          border-radius: 40px;
+          padding: 80px;
           display: grid;
           grid-template-columns: 1.2fr 1fr;
-          gap: 40px;
+          gap: 60px;
+          align-items: center;
           position: relative;
+          box-shadow: 0 20px 80px rgba(0,0,0,0.08);
           overflow: hidden;
-          box-shadow: 0 40px 100px rgba(0,0,0,0.05);
+          will-change: transform, opacity;
+          /* Removed CSS transition to prevent conflict with GSAP animations */
         }
         .expertise-content.theme-white { background: #FFFFFF; color: #141414; }
         .expertise-content.theme-pink { background: #FCB8FA; color: #141414; }

@@ -124,6 +124,7 @@ function Carousel({
         role="region"
         aria-roledescription="carousel"
         data-slot="carousel"
+        suppressHydrationWarning
         {...props}
       >
         {children}
@@ -140,6 +141,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
       ref={carouselRef}
       className="overflow-hidden"
       data-slot="carousel-content"
+      suppressHydrationWarning
     >
       <div
         className={cn(
@@ -147,6 +149,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
           orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col',
           className,
         )}
+        suppressHydrationWarning
         {...props}
       />
     </div>
@@ -166,6 +169,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<'div'>) {
         orientation === 'horizontal' ? 'pl-4' : 'pt-4',
         className,
       )}
+      suppressHydrationWarning
       {...props}
     />
   )
